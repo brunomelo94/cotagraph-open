@@ -13,7 +13,8 @@ test.describe("dev server allowedHosts", () => {
     server = await createServer({
       configFile: "./vite.config.ts",
       optimizeDeps: { noDiscovery: true },
-      server: { port: 0 },
+      // Bind to 127.0.0.1 explicitly: on CI runners "localhost" can resolve to ::1 only.
+      server: { host: "127.0.0.1", port: 0 },
     });
     const instance = await server.listen();
     const address = instance.httpServer?.address();
