@@ -1,0 +1,64 @@
+{
+  "lists": {"57": {"ListaParlamentarLegislatura": {"Parlamentares": {"Parlamentar": [
+    {"IdentificacaoParlamentar": {"CodigoParlamentar": "9990101"}},
+    {"IdentificacaoParlamentar": {"CodigoParlamentar": "9990102"}},
+    {"IdentificacaoParlamentar": {"CodigoParlamentar": "9990103"}},
+    {"IdentificacaoParlamentar": {"CodigoParlamentar": "9990104"}},
+    {"IdentificacaoParlamentar": {"CodigoParlamentar": "9990105"}}
+  ]}}}},
+  "9990101": {
+    "detail": {"DetalheParlamentar": {"Parlamentar": {
+      "IdentificacaoParlamentar": {"CodigoParlamentar": "9990101", "NomeParlamentar": "Zztest Alfa",
+        "NomeCompletoParlamentar": "ZZTEST ALFA ÁVILA DA SILVA", "UfParlamentar": "AC", "SiglaPartidoParlamentar": "PXD",
+        "UrlFotoParlamentar": "http://www.senado.leg.br/senadores/img/fotos-oficiais/senador9990101.jpg"},
+      "DadosBasicosParlamentar": {"DataNascimento": "1900-01-01"}}}},
+    "mandates": {"MandatoParlamentar": {"Parlamentar": {"Codigo": "9990101", "Mandatos": {"Mandato": {
+      "CodigoMandato": "99901", "UfParlamentar": "AC",
+      "PrimeiraLegislaturaDoMandato": {"NumeroLegislatura": "57", "DataInicio": "2023-02-01", "DataFim": "2027-01-31"},
+      "DescricaoParticipacao": "Titular",
+      "Exercicios": {"Exercicio": [{"CodigoExercicio": "1", "DataInicio": "2023-02-01"}]},
+      "Partidos": {"Partido": [
+        {"Sigla": "PXB", "DataFiliacao": "2020-01-01", "DataDesfiliacao": "2024-04-30"},
+        {"Sigla": "PXD", "DataFiliacao": "2024-05-01"}]}}}}}}
+  },
+  "9990102": {
+    "detail": {"DetalheParlamentar": {"Parlamentar": {
+      "IdentificacaoParlamentar": {"CodigoParlamentar": "9990102", "NomeParlamentar": "Zztest Beta",
+        "NomeCompletoParlamentar": "Zztest Beta Bezerra Brandão", "UfParlamentar": "AM"},
+      "DadosBasicosParlamentar": {"DataNascimento": "1900-01-02"}}}},
+    "mandates": {"MandatoParlamentar": {"Parlamentar": {"Codigo": "9990102", "Mandatos": {"Mandato": [{
+      "CodigoMandato": "99902", "UfParlamentar": "AM",
+      "PrimeiraLegislaturaDoMandato": {"NumeroLegislatura": "57"}, "DescricaoParticipacao": "1º Suplente",
+      "Exercicios": {"Exercicio": {"CodigoExercicio": "2", "DataInicio": "2023-02-01", "DataFim": "2024-12-31"}},
+      "Partidos": {"Partido": {"Sigla": "PXA", "DataFiliacao": "2019-01-01"}}}]}}}}
+  },
+  "9990103": {
+    "detail": {"DetalheParlamentar": {"Parlamentar": {
+      "IdentificacaoParlamentar": {"CodigoParlamentar": "9990103", "NomeParlamentar": "Zztest Delta",
+        "NomeCompletoParlamentar": "Zztest Delta Dias", "UfParlamentar": "AP"},
+      "DadosBasicosParlamentar": {"DataNascimento": "1900-01-04"}}}},
+    "mandates": {"MandatoParlamentar": {"Parlamentar": {"Codigo": "9990103", "Mandatos": {"Mandato": [{
+      "CodigoMandato": "99903", "UfParlamentar": "AP",
+      "PrimeiraLegislaturaDoMandato": {"NumeroLegislatura": "57"}, "DescricaoParticipacao": "Titular",
+      "Exercicios": {"Exercicio": [{"DataInicio": "2023-02-01"}]}}]}}}}
+  },
+  "9990104": {
+    "detail": {"DetalheParlamentar": {"Parlamentar": {
+      "IdentificacaoParlamentar": {"CodigoParlamentar": "9990104", "NomeParlamentar": "Zztest Fora",
+        "NomeCompletoParlamentar": "Zztest Fora Exercicio", "UfParlamentar": "BA"},
+      "DadosBasicosParlamentar": {}}}},
+    "mandates": {"MandatoParlamentar": {"Parlamentar": {"Codigo": "9990104", "Mandatos": {"Mandato": [{
+      "CodigoMandato": "99904", "UfParlamentar": "BA",
+      "PrimeiraLegislaturaDoMandato": {"NumeroLegislatura": "57"}, "DescricaoParticipacao": "2º Suplente"}]}}}}
+  },
+  "9990105": {
+    "detail": {"DetalheParlamentar": {"Parlamentar": {
+      "IdentificacaoParlamentar": {"CodigoParlamentar": "9990105", "NomeParlamentar": "Zztest Eco",
+        "NomeCompletoParlamentar": "Zztest Eco Esteves", "UfParlamentar": "CE"},
+      "DadosBasicosParlamentar": {"DataNascimento": "1900-01-05"}}}},
+    "mandates": {"MandatoParlamentar": {"Parlamentar": {"Codigo": "9990105", "Mandatos": {"Mandato": [{
+      "CodigoMandato": "99905", "UfParlamentar": "CE",
+      "PrimeiraLegislaturaDoMandato": {"NumeroLegislatura": "57"}, "DescricaoParticipacao": "Titular",
+      "Exercicios": {"Exercicio": [{"DataInicio": "2023-02-01"}]}}]}}}}
+  }
+}

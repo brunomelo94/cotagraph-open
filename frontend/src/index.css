@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* "Arquivo" tokens — ADR-016. Values and contrast ratios: see the spec. */
+:root {
+  --ground: #F3F2EE;
+  --surface: #FFFFFF;
+  --ink: #202326;
+  --muted-foreground: #585D61;
+  --rule: #D9D8D1;
+  --amendment: #1D5266;
+  --ceap: #8E4A1E;
+  --indicator: #F7DF45;
+  --on-indicator: #202326;
+  --success: #2E6B3F;
+  --warning: #8A5A00;
+  --danger: #B42318;
+  --chart-1: #1D5266;
+  --chart-2: #8E4A1E;
+  --chart-3: #1F6E58;
+  --chart-4: #4A4E8A;
+  --chart-5: #7D3C63;
+  --chart-6: #6E5B24;
+  --chart-neutral: #7D8288;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --ground: #111315;
+  --surface: #1A1D20;
+  --ink: #E7E6E1;
+  --muted-foreground: #A2A6A9;
+  --rule: #2E3236;
+  --amendment: #8AC2D5;
+  --ceap: #E39C69;
+  --indicator: #E9CF31;
+  --on-indicator: #111315;
+  --success: #7CC79A;
+  --warning: #E3B341;
+  --danger: #F08A7E;
+  --chart-1: #8AC2D5;
+  --chart-2: #E39C69;
+  --chart-3: #6ED3B4;
+  --chart-4: #A7ABEA;
+  --chart-5: #DDA0C4;
+  --chart-6: #D6C073;
+  --chart-neutral: #6C7175;
+  color-scheme: dark;
+}
+
+/* No-JS fallback: follow the OS unless the page forced light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #111315;
+    --surface: #1A1D20;
+    --ink: #E7E6E1;
+    --muted-foreground: #A2A6A9;
+    --rule: #2E3236;
+    --amendment: #8AC2D5;
+    --ceap: #E39C69;
+    --indicator: #E9CF31;
+    --on-indicator: #111315;
+    --success: #7CC79A;
+    --warning: #E3B341;
+    --danger: #F08A7E;
+    --chart-1: #8AC2D5;
+    --chart-2: #E39C69;
+    --chart-3: #6ED3B4;
+    --chart-4: #A7ABEA;
+    --chart-5: #DDA0C4;
+    --chart-6: #D6C073;
+    --chart-neutral: #6C7175;
+    color-scheme: dark;
+  }
+}
+
+:root {
+  --amendment-soft: color-mix(in oklch, var(--amendment) 15%, var(--surface));
+  --ceap-soft: color-mix(in oklch, var(--ceap) 15%, var(--surface));
+  /* shadcn names mapped onto Arquivo tokens */
+  --background: var(--ground);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--surface);
+  --secondary: var(--ground);
+  --secondary-foreground: var(--ink);
+  --muted: var(--ground);
+  --accent: var(--ground);
+  --accent-foreground: var(--ink);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--surface);
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--amendment);
+  --radius: 6px;
+}
+
+@theme inline {
+  --font-sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-rule: var(--rule);
+  --color-amendment: var(--amendment);
+  --color-amendment-soft: var(--amendment-soft);
+  --color-ceap: var(--ceap);
+  --color-ceap-soft: var(--ceap-soft);
+  --color-indicator: var(--indicator);
+  --color-on-indicator: var(--on-indicator);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-neutral: var(--chart-neutral);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+}
+
+@utility text-page-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem);
+  line-height: 1.02;
+}
+@utility text-section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+@utility text-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility text-body {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+@utility text-caption {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-ground text-ink font-sans;
+    font-feature-settings: "kern";
+  }
+  :focus-visible {
+    outline: 2px solid var(--amendment);
+    outline-offset: 2px;
+  }
+}

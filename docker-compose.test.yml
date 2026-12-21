@@ -1,0 +1,13 @@
+# Overlay used only by `make test-isolated` (docs/process/testing_strategy.md): together with
+# docker-compose.yml it describes a throwaway stack that needs no .env file and publishes no host
+# ports, so it can never collide with (or be mistaken for) the owner's running stack.
+services:
+  postgres:
+    ports: !reset []
+  neo4j:
+    ports: !reset []
+  backend:
+    ports: !reset []
+    env_file: !reset []
+  ingestion:
+    env_file: !reset []

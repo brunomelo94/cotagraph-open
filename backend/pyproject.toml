@@ -1,0 +1,33 @@
+[project]
+name = "cotagraph-backend"
+version = "0.1.0"
+description = "Cotagraph API — Brazilian parliamentary spending transparency"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+    "sqlalchemy[asyncio]>=2.0,<2.2",
+    "asyncpg>=0.30",
+    "neo4j>=6.4.1",
+    "pydantic-settings>=2.7",
+    "httpx>=0.28",
+    "alembic>=1.14",
+    "openpyxl==3.1.5",      # the indicator .xlsx downloads (write-only mode; ADR-027)
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.25",
+    "httpx>=0.28",
+    "pandas>=2.2",          # the download tests read each CSV like a spreadsheet user would
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

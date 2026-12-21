@@ -1,0 +1,50 @@
+{
+  "name": "cotagraph-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "playwright test --project=unit",
+    "test:gates": "playwright test --project=unit --project=missions --project=gates-phone-light --project=gates-phone-dark --project=gates-tablet-light --project=gates-tablet-dark --project=gates-desktop-light --project=gates-desktop-dark"
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1.2.0",
+    "@radix-ui/react-select": "^2.2.6",
+    "@radix-ui/react-slider": "^1.3.6",
+    "@radix-ui/react-slot": "^1.2.4",
+    "@radix-ui/react-tabs": "^1.1.22",
+    "@tailwindcss/vite": "^4.2.2",
+    "@tanstack/react-query": "^5.74",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cytoscape": "^3.31",
+    "d3-array": "^3.2.5",
+    "d3-sankey": "^0.12.3",
+    "d3-scale": "^4.0.3",
+    "lucide-react": "^1.8.0",
+    "react": "^19.1",
+    "react-dom": "^19.1",
+    "react-router-dom": "^7.5",
+    "recharts": "^3.8.1",
+    "tailwind-merge": "^3.5.0",
+    "tailwindcss": "^4.2.2",
+    "tw-animate-css": "^1.4.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.62.1",
+    "@types/cytoscape": "^3.21",
+    "@types/d3-array": "^3.2.2",
+    "@types/d3-sankey": "^0.12.5",
+    "@types/d3-scale": "^4.0.9",
+    "@types/react": "^19.1",
+    "@types/react-dom": "^19.1",
+    "@vitejs/plugin-react": "^4.5",
+    "typescript": "^5.8",
+    "vite": "^6.3"
+  }
+}

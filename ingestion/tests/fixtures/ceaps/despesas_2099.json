@@ -1,0 +1,20 @@
+[
+  {"id": 99900001, "tipoDocumento": "Nota Fiscal", "ano": 2099, "mes": 5, "codSenador": 9990101, "nomeSenador": "ZZTEST ALFA",
+   "tipoDespesa": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes", "cpfCnpj": "99.900.004/0001-93",
+   "fornecedor": "ZZTEST HOTEL LTDA", "documento": "H-1", "data": "2099-05-10", "detalhamento": "Hospedagem de ZZTEST ASSESSOR", "valorReembolsado": 1115},
+  {"id": 99900002, "tipoDocumento": "Nota Fiscal", "ano": 2099, "mes": 5, "codSenador": 9990101, "nomeSenador": "ZZTEST ALFA",
+   "tipoDespesa": "Locomoção, hospedagem, alimentação, combustíveis e lubrificantes", "cpfCnpj": "99.900.004/0001-93",
+   "fornecedor": "ZZTEST HOTEL", "documento": "H-2", "data": "2099-05-12", "detalhamento": null, "valorReembolsado": -382.94},
+  {"id": 99900003, "tipoDocumento": "Passagem / Bilhete / Código Localizador", "ano": 2099, "mes": 6, "codSenador": 9990101, "nomeSenador": "ZZTEST ALFA",
+   "tipoDespesa": "Passagens aéreas, aquáticas e terrestres nacionais", "cpfCnpj": "",
+   "fornecedor": "ZZTESTAIR", "documento": "LOC-1", "data": "2099-06-01", "detalhamento": "Companhia Aérea: ZZTESTAIR, Passageiros: ZZTEST ALFA", "valorReembolsado": 900.5},
+  {"id": 99900004, "tipoDocumento": "Recibo", "ano": 2099, "mes": 6, "codSenador": 9990101, "nomeSenador": "ZZTEST ALFA",
+   "tipoDespesa": "Aluguel de imóveis para escritório político, compreendendo despesas concernentes a eles.", "cpfCnpj": "999.000.000-88",
+   "fornecedor": "MARIA ZZTEST PESSOA", "documento": "R-1", "data": "2099-06-05", "detalhamento": null, "valorReembolsado": 250},
+  {"id": 99900005, "tipoDocumento": "Cupom Fiscal", "ano": 2099, "mes": 7, "codSenador": 9990101, "nomeSenador": "ZZTEST ALFA",
+   "tipoDespesa": null, "cpfCnpj": "99.900.004/0001-93",
+   "fornecedor": "ZZTEST HOTEL LTDA", "documento": "C-1", "data": "0202-07-10", "detalhamento": null, "valorReembolsado": 10},
+  {"id": 99900006, "tipoDocumento": "Nota Fiscal", "ano": 2099, "mes": 7, "codSenador": 9990102, "nomeSenador": "ZZTEST BETA",
+   "tipoDespesa": "Divulgação da atividade parlamentar", "cpfCnpj": "99.900.005/0001-38",
+   "fornecedor": "ZZTEST GRAFICA", "documento": "G-1", "data": "2099-07-15", "detalhamento": null, "valorReembolsado": 77.7}
+]

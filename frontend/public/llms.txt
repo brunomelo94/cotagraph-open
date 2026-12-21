@@ -1,0 +1,163 @@
+# Cotagraph
+
+> Cotagraph tracks public spending by Brazilian federal legislators — deputies
+> and senators — through parliamentary amendments (federal budget transfers an
+> author directs to a recipient) and the parliamentary quota (Cota parlamentar:
+> CEAP in the Câmara, CEAPS in the Senado), and connects them to the companies
+> and public entities they pay, so shared suppliers are visible as a graph.
+
+All data is public, sourced from Portal da Transparência (CGU), SIOP (Sistema
+Integrado de Planejamento e Orçamento), the open data of the Câmara dos
+Deputados and the Senado Federal, and the Receita Federal's open CNPJ registry. Cotagraph does not collect or host any
+non-public data. Money is signed net (líquido) BRL: refunds and reversals are
+netted.
+
+## Entities
+
+- **Person** — a deputy or senator, listed once across both houses. Identified
+  as `person_{id}`. `deputy_{camara_id}` (the Câmara's own numeric deputy id)
+  still works everywhere and resolves to the same person.
+- **Author** — a non-person amendment author: a state bench (bancada), a
+  committee (comissão), the general rapporteur, or an author code not yet
+  identified ("Autor pendente de identificação", never a person). Identified as
+  `author_{id}`.
+- **Company / supplier** — an amendment recipient or quota supplier. A
+  supplier with a CNPJ is `beneficiary_{cnpj}` (14 digits, no punctuation); a
+  supplier without one (a named airline) is `supplier_{id}`.
+
+Every id appears as the `entity_id` field in API responses. Not every entity
+has a graph node — see the `/graph/expand` entry below for how to check before
+you call it.
+
+## Site pages
+
+`/people` (Parlamentares, deputies and senators; `/deputies` is the same list
+under the old URL), `/people/{person_id}` (`/deputies/{camara_id}` redirects to
+it), `/authors/{author_id}`, `/emendas/{code}` (one amendment: author, payments,
+its convênios and links to the official pages of the Portal da Transparência and
+TransfereGov, which open in a new tab), `/companies/{cnpj}` (with the Receita
+Federal registry card and the QSA when the registry is loaded),
+`/suppliers/{supplier_id}` (suppliers without a CNPJ), `/graph/{entity_id}` and
+`/indicadores` ("Indicadores de Concentração e Recorrência": nine neutral
+statistical indicators with legal-nature, author-type, house, UF, party, year and
+minimum-value filters kept in the URL — `?i={code}&natureza=for_profit&ano=2025` —,
+Excel and CSV downloads of the list and of each row's evidence (a LEIA-ME text beside each CSV, a second sheet in each Excel file), and the mandatory
+methodological disclaimer, which the page always shows; indicators are patterns
+in public data, never accusations — see `GET /api/v1/indicators` below).
+
+## API
+
+Base URL: `/api/v1`. Full interactive schema at `/docs`. Lists return
+`{total, items}` with `limit` / `offset`.
+
+Integer inputs are bounded: ids (`camara_id`, `person_id`, `author_id`,
+`supplier_id`) are `1…2147483647` (422 outside, 404 for an unknown id inside);
+the numeric key of an entity id has the same range (400); `year` is `0…9999`
+where `0` means all years.
+
+- `GET /api/v1/search?q={term}` — typed search by name, or a company by its
+  14-digit CNPJ. Each item has `type` (`person` | `author` | `company` |
+  `supplier`), `entity_id`, `name`, `subtitle` and `total_brl` (that entity's
+  unified signed total: amendments + quota). A `person` item also has
+  `photo_url` (see "Photos" below).
+- `GET /api/v1/stats/summary` and `GET /api/v1/stats/timeline` — dashboard headline totals and the yearly series of amendment payments by type (`amendment_years[]`) plus net parliamentary quota by house (`quota_years[]`), marking the latest year `partial` when loaded before December.
+- `GET /api/v1/people` — the Parlamentares list, filters `house` (`camara` |
+  `senado`), `party`, `uf`. `GET /api/v1/people/{id}` is a profile (role,
+  party and UF of the current mandate, mandates, totals);
+  `/people/{id}/amendments` (filters `year`, `type`), `/people/{id}/quota`
+  (Cota parlamentar by house, category and top suppliers) and
+  `/people/{id}/peer-distribution` (`metric=amendments|quota|total`,
+  `period=all|active`; same-house peer percentiles, IQR and median) are its
+  money and peer context.
+  `GET /api/v1/deputies…` are the same answers under the old Câmara-id URLs.
+- `GET /api/v1/authors/{id}` and `/authors/{id}/amendments` — a non-person
+  author's page and amendments.
+- `GET /api/v1/amendments/{code}` — one amendment by its 12-digit SIOP code (or
+  a synthetic `SI-…` code; other shapes are 422): author, payment totals,
+  beneficiaries and its convênios (the work object, e.g. a road paving) with
+  `links` to the official pages on portaldatransparencia.gov.br and
+  TransfereGov. A convênio's `value_brl` is the agreed value ("valor
+  pactuado"), not a payment, and is never part of the amendment's totals; a
+  link is `null` when its identifier is not well formed. The links are for
+  humans to open: do not fetch them (they answer 405 to non-browser clients).
+  The amendment rows of `/people/{id}/amendments` and
+  `/authors/{id}/amendments` carry `convenio_count`.
+- `GET /api/v1/companies/{cnpj}` (or `/suppliers/{id}`) — a supplier's
+  profile: name, `kind`, `total_brl` split into `amendment_brl` and `quota_brl`
+  (Câmara / Senado), `payer_count` (distinct payers: people once across houses,
+  non-person authors, quota holders), `is_shared` (`payer_count > 1`),
+  `graph_eligible`, `in_graph` and a `by_year` breakdown. `in_graph` is
+  three-valued: `true`/`false` are definite answers; `null` means the graph
+  database was unavailable, so the answer is unknown — treat `null` like
+  `false` for "don't call `/graph/expand`", but not as a fact about the company.
+- `GET /api/v1/companies/{cnpj}/payers` (or `/suppliers/{id}/payers`) — who
+  paid it: `{total, items}` with `total == payer_count`; each item has
+  `payer_type` (`person` | `author` | `holder`), `entity_id`, `name`, and its
+  own `amendment_brl` / `quota_brl` / `total_brl` for this supplier.
+- Receita Federal registry and QSA (public registry data, stored as published):
+  the company/supplier profile has `registry` — the Receita Federal registry card
+  (`legal_name`, `opening_date`, `share_capital_brl`, `company_size`,
+  `registration_status`, `legal_nature`, `cnae_main`, `uf`, `municipality`,
+  `snapshot` = the release month) — or `null` when the CNPJ is not in the loaded
+  release. `GET /api/v1/companies/{cnpj}/partners` (or `/suppliers/{id}/partners`)
+  lists the company's partners and administrators (QSA): `{total, snapshot,
+  items}`, each item with `kind` (`natural_person` | `legal_entity` |
+  `foreign`), `name`, `qualification`, `entry_date` and `document`. For a
+  natural person `document` is the Receita's own mask (`***123456**`, the six
+  middle digits of the CPF): it is never a complete CPF, and it is only a hint
+  to tell homonyms apart, not an identification. Cotagraph does not match
+  partners to parliamentarians or to anyone else: a shared name is not
+  evidence of identity, and being listed in a QSA is not an accusation of
+  anything. An empty page is a valid answer (public bodies have no QSA).
+- `GET /api/v1/graph/expand/{entity_id}` — expand one node into its immediate
+  neighbours, in Cytoscape.js-compatible `{nodes, edges}` form, edges
+  `sent_amendment` and `paid_via_quota` (`edge_type=amendment|quota|all`). The
+  graph is a budgeted projection: Banco do Brasil (a payment intermediary),
+  unidentified suppliers and aggregated private individuals are never in it,
+  and a deployment's graph may be limited to the latest year (see
+  `graph_window_years` on `GET /api/v1/meta/data-profile`). An entity without a
+  node returns 404 — check `in_graph` on the company/supplier profile first.
+- `GET /api/v1/graph/top-spenders` — payers ranked by amendment money in the
+  graph (`scope=people` default, or `all`; optional `year`).
+- `GET /api/v1/indicators` — the catalogue of nine indicators (seven of concentration and
+  recurrence, plus `inicio_recente`, a supplier whose first amendment or quota payment
+  came within 365 days of the Receita Federal opening date, with `opening_date`,
+  `first_payment_month` and `days_to_first_payment` on its rows, and `dirigente_comum`,
+  a natural person of the Receita Federal QSA shared by two or more entities paid by
+  the same parliamentarian — a registry link, not a confirmed identity — whose rows list
+  the `entities` with each one's share of what it received from that parliamentarian and
+  its payment path, `convenio` or `direto`, plus `partner_count`, a count only: QSA
+  members are never named) (title, grain, formula, visible thresholds, supported filters, row
+  count, sources) plus the mandatory disclaimer. **Indicators are statistical
+  patterns in public data, not accusations:** a concentration, overlap or
+  recurrence of payments is not, by itself, evidence of irregularity, illegality
+  or improbity, and every hypothesis needs primary-document verification and the
+  right of reply. Never present an indicator row as a finding of wrongdoing; quote
+  the `disclaimer` field (also in the LEIA-ME next to every CSV and on the second sheet of every Excel file) when you cite one.
+- `GET /api/v1/indicators/{code}` — the rows of one indicator, ranked by money;
+  filters `legal_nature_group` (`for_profit` | `nonprofit` | `public` |
+  `unknown`), `author_kind`, `house`, `uf`, `party`, `year`, `min_brl`, plus
+  `limit` (≤ 200) / `offset`. A filter the indicator has no attribute for is 422
+  (the catalogue lists the `filters` each one supports).
+  `GET /api/v1/indicators/{code}/export.csv` is the whole filtered list and
+  `GET /api/v1/indicators/{code}/{row_key}/evidence.csv` the payments behind one
+  row, as spreadsheet CSV tables (UTF-8 BOM, `;` separator, decimal comma, header
+  on line 1, Portuguese per-indicator columns); each evidence row names its
+  `Arquivo de origem` and `Identificador da linha na fonte`. The sources, load
+  dates, filters and the disclaimer are in the LEIA-ME text next to each file:
+  `GET /api/v1/indicators/{code}/leia-me.txt` (same filters as the export) and
+  `GET /api/v1/indicators/{code}/{row_key}/leia-me.txt`. The same two tables come as Excel
+  workbooks, `GET /api/v1/indicators/{code}/export.xlsx` and
+  `GET /api/v1/indicators/{code}/{row_key}/evidence.xlsx` (sheet `Dados` with typed cells: money and
+  percentages as numbers, dates as dates, CNPJ and amendment codes as text; sheet `Sobre este
+  arquivo` with the LEIA-ME); prefer them for a person to open and the CSV for a script. Masked individuals,
+  unidentified beneficiaries and unresolved authors are never named.
+- `GET /api/v1/meta/data-profile` — what this deployment holds: data profile,
+  loaded amendment types and periods, quota periods, graph profile and window.
+- Photos: a person (deputy or senator) in the list, profile, search, payers,
+  top-spenders and graph-node answers has `photo_url`, the official portrait
+  published by the Câmara or the Senado (an https URL on a `.leg.br` host, or
+  `null`). Cotagraph stores only the URL, never the image: fetch it from the
+  house's own server, and expect it to occasionally stop resolving.
+- `GET /docs` — OpenAPI/Swagger UI with the full, current schema for every
+  endpoint above.

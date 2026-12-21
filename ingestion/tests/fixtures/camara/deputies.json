@@ -1,0 +1,28 @@
+{
+  "lists": {
+    "56": {"dados": [
+      {"id": 9990001, "nome": "ZZTEST ALFA", "siglaPartido": "PXA", "siglaUf": "AC", "idLegislatura": 56}
+    ], "links": [{"rel": "self", "href": "https://dadosabertos.camara.leg.br/api/v2/deputados"}]},
+    "57p1": {"dados": [
+      {"id": 9990001, "nome": "ZZTEST ALFA", "siglaPartido": "PXB", "siglaUf": "AC", "idLegislatura": 57},
+      {"id": 9990002, "nome": "ZZTEST BETA", "siglaPartido": "PXA", "siglaUf": "AM", "idLegislatura": 57}
+    ], "links": [{"rel": "self", "href": "x"}, {"rel": "next", "href": "x"}, {"rel": "last", "href": "x"}]},
+    "57p2": {"dados": [
+      {"id": 9990002, "nome": "ZZTEST BETA", "siglaPartido": "PXC", "siglaUf": "AM", "idLegislatura": 57,
+       "urlFoto": "http://www.camara.leg.br/internet/deputado/bandep/9990002.jpg"},
+      {"id": 9990003, "nome": "ZZTEST GAMA", "siglaPartido": "PXA", "siglaUf": "AP", "idLegislatura": 57}
+    ], "links": [{"rel": "self", "href": "x"}, {"rel": "last", "href": "x"}]}
+  },
+  "details": {
+    "9990001": {"dados": {"id": 9990001, "nomeCivil": "Zztest Alfa Ávila da Silva", "cpf": "99900000011",
+      "dataNascimento": "1900-01-01", "ultimoStatus": {"nome": "ZZTEST ALFA", "nomeEleitoral": "Zztest Alfa",
+      "siglaPartido": "PXB", "siglaUf": "AC", "idLegislatura": 57,
+      "urlFoto": "https://www.camara.leg.br/internet/deputado/bandep/9990001.jpg"}}},
+    "9990002": {"dados": {"id": 9990002, "nomeCivil": "Zztest Beta Bezerra", "cpf": "99900000022",
+      "dataNascimento": "1900-01-02", "ultimoStatus": {"nome": "ZZTEST BETA", "nomeEleitoral": "Zztest Beta",
+      "siglaPartido": "PXC", "siglaUf": "AM", "idLegislatura": 57}}},
+    "9990003": {"dados": {"id": 9990003, "nomeCivil": "Zztest Gama Gomes", "cpf": "99900000033",
+      "dataNascimento": "1900-01-03", "ultimoStatus": {"nome": "ZZTEST GAMA", "nomeEleitoral": "Zztest Gama",
+      "siglaPartido": "PXA", "siglaUf": "AP", "idLegislatura": 57}}}
+  }
+}

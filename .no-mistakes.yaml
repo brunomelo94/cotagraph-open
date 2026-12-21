@@ -1,0 +1,41 @@
+# no-mistakes validation config (https://kunchenguid.github.io/no-mistakes/reference/repo-config/).
+# The pipeline tests in its own scratch checkout, which has no .env and no running stack, so the
+# test command brings up (and always removes) a throwaway Compose project: see
+# docs/process/testing_strategy.md "Throwaway stack (make test-isolated)".
+# The frontend suites are not run here: the gates need a live stack plus browsers, so run them
+# by hand (`make test-frontend`) when frontend code changed.
+commands:
+  test: "make test-isolated"
+
+test:
+  instructions: |
+    Use only the throwaway stack that `make test-isolated` starts. Never run tests against, or
+    connect to, any other running Compose project or its ports
+    (Postgres 5432, Neo4j 7687, backend 8000).
+
+# Architecture compliance in review (docs/process/claude_code_setup.md "Architecture compliance in
+# review"). Read only from the default branch, so it takes effect once merged. `**` applies the
+# rules to every changed file; the reviewer judges relevance from the diff.
+review:
+  path_instructions:
+    - path: "**"
+      instructions: |
+        Architecture compliance. Review the change against the project's architecture rules and
+        report violations as findings (not style nits). Each finding must name the rule, the
+        file and line, and why the change breaks it. Skip rules the diff does not touch.
+        1. Placement and naming: follow the procedure in
+           .claude/skills/cotagraph-architecture/SKILL.md and docs/architecture/domain_model.md.
+           New or renamed tables, columns, migrations, loaders, query modules, endpoints,
+           response fields, graph labels and UI labels must belong to one bounded context, use
+           the glossary terms, and not reach across contexts through shortcuts (another
+           context's tables, internals or private modules).
+        2. Decided ADRs in docs/architecture/adr/: a change that contradicts a decided ADR is a
+           finding unless the same change adds a new ADR that supersedes it. A decided ADR must
+           never be edited to fit the change.
+        3. Data-intensive principles: loads are idempotent and re-runnable; schema evolves
+           forward-only through migrations, safe on existing data; derived data, read models
+           and the graph are refreshed from their source of truth, never hand-patched; loads
+           are reconciled against source totals.
+        4. Hard-Parts trade-off discipline: each context owns its data, coupling between
+           contexts is explicit, and a structural choice (new boundary, store, sync path or
+           layer) records its trade-off in an ADR.

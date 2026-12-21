@@ -1,0 +1,45 @@
+# Data profiles (ADR-019; spec 2026-10-07 "Data profiles"). Selected by DATA_PROFILE (loader
+# --profile overrides it); the default below applies when neither is set.
+#   amendment_types: CGU "Tipo de Emenda" slugs cgu_amendments_loader loads into PostgreSQL.
+#   graph: read by ingestion/pipelines/v2_graph_loader.py; validated at load time so a typo fails.
+#          budget = max projected nodes + relationships (null = no guard).
+#          window.latest_years = N keeps only the amendment and quota pairs of the N most recent
+#          calendar years present in the loaded data (ADR-022 CC-6, option B); the persons and
+#          suppliers they reach follow. The newest year anchors the window only once it has 6
+#          complete months of data, i.e. its data month >= 7 (Nov 2026 -> 2026; Jan-Jun 2027 -> 2026;
+#          from Jul 2027 -> 2027; a year with no month information has data month 0; else the previous
+#          year anchors; v2_graph_loader.select_window_years). Omitted = every year. Only the graph is
+#          windowed: search, totals and the PostgreSQL-backed pages keep every year.
+#   enrichment: read by ingestion/pipelines/rfb_cnpj_loader.py (ADR-028). partners: true loads the QSA
+#          (supplier_partner, ~300 k rows) next to the registry card; false skips the Socios files and
+#          leaves the table empty, e.g. a deployment that must fit a 500 MB database. Omitted = true.
+default: full
+profiles:
+  full:
+    description: Everything; local development (Neo4j CE has no size cap).
+    amendment_types: [finalidade_definida, transferencia_especial, bancada, comissao, relator]
+    graph:
+      amendment_pairs: all
+      budget: null
+    enrichment:
+      partners: true
+  pix:
+    description: Only Transferências Especiais ("emendas Pix") for a size-limited deployment.
+    amendment_types: [transferencia_especial]
+    graph:
+      amendment_pairs: all
+      budget: 190000
+    enrichment:
+      partners: true
+  free_tier:
+    description: All types in PostgreSQL; the graph keeps the latest year only, with pairs total >= R$ 1 M or Especiais.
+    amendment_types: [finalidade_definida, transferencia_especial, bancada, comissao, relator]
+    graph:
+      amendment_pairs:
+        min_total_brl: 1000000
+        always_types: [transferencia_especial]
+      window:
+        latest_years: 1
+      budget: 190000
+    enrichment:
+      partners: true

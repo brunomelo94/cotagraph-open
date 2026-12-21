@@ -1,0 +1,49 @@
+name: CI
+
+# Runs the backend, ingestion and frontend suites. Jobs run only while the repository is public,
+# where GitHub-hosted runners are free, so a private copy stays at $0/month (CLAUDE.md hard constraint).
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend-ingestion:
+    name: Backend + ingestion (real PostgreSQL + Neo4j)
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      # Throwaway Compose stack: migrations, backend pytest, ingestion pytest, then teardown.
+      - name: make test-isolated
+        run: make test-isolated
+
+  frontend:
+    name: Frontend (typecheck, build, unit tests)
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright test --project=unit
