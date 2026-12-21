@@ -1,5 +1,7 @@
 # Cotagraph
 
+[![CI](https://github.com/brunomelo94/cotagraph-open/actions/workflows/ci.yml/badge.svg)](https://github.com/brunomelo94/cotagraph-open/actions/workflows/ci.yml)
+
 Cotagraph makes the spending of Brazilian federal legislators explorable. It ingests four official
 open-data sources (parliamentary amendments from CGU/SIOP, the Câmara and Senado expense quotas, and
 the Receita Federal company registry), resolves each deputy and senator to one identity across them,
