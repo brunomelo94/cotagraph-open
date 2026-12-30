@@ -16,6 +16,13 @@ It runs locally with Docker Compose. It is a personal project, not a production 
 | **Graph explorer** | **Supplier page** |
 | ![Graph of a state caucus (bancada) and the public entities and companies it sent amendments to](docs/img/03-grafo.png) | ![Supplier page with totals by source and per year](docs/img/04-empresa.png) |
 
+## Start here
+
+- **Ten minutes:** the [architecture tour](docs/architecture/README.md) follows one load from the source to the screen, explains the
+  five decisions most worth discussing, with what each one costs, and says which files to open first.
+- **One decision:** the [decision index](docs/architecture/adr/README.md) lists the 32 records by subject and shows which ones still hold.
+- **Straight to the code:** [`partition_load.py`](ingestion/pipelines/partition_load.py) is the transaction every load goes through.
+
 ## Engineering highlights
 
 - **Integrating four public sources that disagree.** Each source has its own IDs, names, formats and
@@ -51,7 +58,7 @@ It runs locally with Docker Compose. It is a personal project, not a production 
   ([`backend/app/queries/`](backend/app/queries/), [`main.py`](backend/app/main.py),
   [ADR-020](docs/architecture/adr/ADR-020-backend-thin-routers-query-modules.md)).
 - **Decisions on record.** 32 architecture decision records in
-  [`docs/architecture/adr/`](docs/architecture/adr/), indexed in [`docs/INDEX.md`](docs/INDEX.md).
+  [`docs/architecture/adr/`](docs/architecture/adr/README.md), including the ones that were later replaced.
 
 ## Design decisions and trade-offs
 

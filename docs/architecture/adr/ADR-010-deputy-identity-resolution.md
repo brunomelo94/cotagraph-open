@@ -2,7 +2,7 @@
 id: adr-010-deputy-identity-resolution
 title: "ADR-010: Canonical Deputy Identity — Migrate Amendment Author IDs to Câmara IDs"
 type: adr
-status: decided
+status: superseded
 tags: [data-quality, identity-resolution, migration, ingestion, neo4j, postgresql, phase4]
 related: [adr-007-ingestion-separation, adr-001-neo4j, adr-002-postgresql, adr-011-deputy-identity-match-key-errata, adr-012-accent-insensitive-identity]
 created: 2026-07-06

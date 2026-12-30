@@ -16,6 +16,9 @@ summary: "Raw data lives in PostgreSQL. Neo4j is always derivable from it. Supab
 
 Decided — 2026-04-07
 
+Note (2026-12-30): the rule stands, but the project runs only locally. The Supabase production in this text was
+never deployed, and `dataset_partition` replaced `sync_logs` as the record of each load (ADR-019).
+
 ## Context
 
 We need Neo4j for graph traversal, but Neo4j has no schema versioning, no FK constraints, and no easy audit trail. If Neo4j gets corrupted or needs a full reload, we need a reliable base to rebuild from.

@@ -2,7 +2,7 @@
 id: adr-012-accent-insensitive-identity
 title: "ADR-012: Accent-Insensitive Deputy Identity Match Key (Partially Supersedes ADR-010, ADR-011)"
 type: adr
-status: decided
+status: superseded
 tags: [data-quality, identity-resolution, migration, ingestion, phase0, unaccent]
 related: [adr-010-deputy-identity-resolution, adr-011-deputy-identity-match-key-errata]
 created: 2026-08-09

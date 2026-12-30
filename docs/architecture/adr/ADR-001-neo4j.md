@@ -16,6 +16,9 @@ summary: "Neo4j chosen over PostgreSQL recursive CTEs for graph traversal. AuraD
 
 Decided — 2026-04-07
 
+Note (2026-12-30): two assumptions in this text did not happen. The managed cloud production was never deployed,
+and the graph algorithms (GDS) are not used. Neo4j runs only locally, as a projection of PostgreSQL (ADR-022).
+
 ## Context
 
 The core product question — "who sends money to whom, are these entities connected, what is the path between two deputies?" — requires multi-hop graph traversal. We need a query engine that can answer these in milliseconds at interactive speeds.

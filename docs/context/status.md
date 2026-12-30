@@ -5,13 +5,16 @@ type: context
 status: current
 tags: [status, living-doc, progress, open-questions]
 created: 2026-04-07
-updated: 2026-12-21
+updated: 2026-12-30
 summary: "Living document. Current project phase, done, in progress, blocked, open questions. Read this before starting any work."
 ---
 
 # Current Status — Cotagraph
 
 **Last updated:** 2026-12-21
+
+> This is the working log of the AI agents that build the project, kept in full on purpose. To understand the system,
+> read [`architecture/README.md`](../architecture/README.md) instead.
 
 > PR and issue numbers (`#N`) in this file and in the ADRs refer to the private development
 > repository; this public copy carries the resulting code and docs.

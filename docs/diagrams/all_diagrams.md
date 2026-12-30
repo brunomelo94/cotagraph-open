@@ -5,8 +5,8 @@ type: diagram
 status: current
 tags: [diagrams, mermaid, architecture, erd, sequence, cicd, ux]
 created: 2026-04-07
-updated: 2026-11-28
-summary: "All Mermaid diagrams, reconciled with the code: logical architecture (as built, local), the Data foundation v2 PostgreSQL ERD (the legacy deputy-centric tables were dropped in P3-7), the v2 Neo4j graph projection, the v2 ETL flow, planned deployment, planned CI/CD, /graph/expand request sequence, frontend component tree, user journey."
+updated: 2026-12-30
+summary: "All Mermaid diagrams, reconciled with the code: logical architecture (as built, local), the Data foundation v2 PostgreSQL ERD (the legacy deputy-centric tables were dropped in P3-7), the v2 Neo4j graph projection, the v2 ETL flow, planned deployment, CI (built) and planned CD, /graph/expand request sequence, frontend component tree, user journey."
 ---
 
 # System Diagrams — Cotagraph
@@ -394,30 +394,29 @@ graph TB
 
 ---
 
-## 6. CI/CD Pipeline (PLANNED, not built)
+## 6. CI/CD Pipeline (CI built, CD planned)
 
-There are no CI workflows in the repository. Today verification is manual: `docker compose exec backend python -m pytest tests/` (real PostgreSQL + Neo4j), the ingestion test suite, `npm run build` (`tsc --noEmit && vite build`), and Playwright (`frontend/tests/missions.spec.ts`).
+`ci.yml` runs on every pull request and on every push to `master`, while the repository is public. `docs-consistency.yml` checks the docs on pull requests and on `master`. There is no automatic deployment, because nothing is deployed. Details: `process/cicd_pipeline.md`.
 
 ```mermaid
 flowchart LR
-    Dev["git push<br/>feature branch"]
+    Dev["Pull request or<br/>push to master"]
 
-    subgraph CI["CI (planned)"]
-        Build["tsc --noEmit · docker build"]
-        Test["pytest backend + ingestion<br/>(real PG + Neo4j services)"]
-        E2E["Playwright missions"]
+    subgraph CI["CI (built)"]
+        BE["make test-isolated<br/>migrations, backend and ingestion tests<br/>real PostgreSQL + Neo4j"]
+        FE["Frontend<br/>typecheck, build, unit tests"]
+        DOCS["Docs consistency"]
     end
 
-    PR["Pull Request"]
-
-    subgraph CD["CD on master (planned)"]
-        DeployBE["Deploy backend"]
-        DeployFE["Deploy frontend"]
+    subgraph CD["CD (planned)"]
+        Deploy["Deploy backend and frontend"]
     end
 
-    Dev --> Build --> Test --> E2E --> PR
-    PR -->|merge| DeployBE
-    PR -->|merge| DeployFE
+    Dev --> BE
+    Dev --> FE
+    Dev --> DOCS
+    BE -.-> Deploy
+    FE -.-> Deploy
 ```
 
 ---

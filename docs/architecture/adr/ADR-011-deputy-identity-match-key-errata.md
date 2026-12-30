@@ -2,7 +2,7 @@
 id: adr-011-deputy-identity-match-key-errata
 title: "ADR-011: Errata — Deputy Identity Match Key Is Name-Only, Not Name+UF (Partially Supersedes ADR-010)"
 type: adr
-status: decided
+status: superseded
 tags: [data-quality, identity-resolution, migration, ingestion, phase4, errata]
 related: [adr-010-deputy-identity-resolution, adr-012-accent-insensitive-identity]
 created: 2026-08-09

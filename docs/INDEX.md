@@ -4,7 +4,7 @@ title: "Document Index — Cotagraph"
 type: context
 status: current
 tags: [index, navigation]
-updated: 2026-12-21
+updated: 2026-12-30
 summary: "Master index of all documentation files in cotagraph/docs/. One-line description per file. Maintained by hand."
 ---
 
@@ -40,6 +40,7 @@ same change.
 
 | File | Description |
 | --- | --- |
+| `architecture/README.md` | **Ten-minute tour for a first-time reader:** the problem, one load end to end, five decisions with their costs, reading order for the code. |
 | `architecture/system_overview.md` | Layered component diagram and narrative for the full system. |
 | `architecture/graph_schema.md` | Neo4j node types, edge types, properties, and key Cypher patterns. |
 | `architecture/database_schema.md` | PostgreSQL tables, materialised views, constraints, and migration strategy. |
@@ -51,6 +52,7 @@ same change.
 
 | File | Description |
 | --- | --- |
+| `architecture/adr/README.md` | Every ADR by subject, with what still holds today (in use, amended, superseded, never deployed). |
 | `architecture/adr/ADR-001-neo4j.md` | Neo4j chosen over PostgreSQL CTEs for graph traversal. |
 | `architecture/adr/ADR-002-postgresql.md` | PostgreSQL as source of truth alongside Neo4j. |
 | `architecture/adr/ADR-003-fastapi.md` | FastAPI chosen over Django, Flask, Node.js. |

@@ -16,6 +16,9 @@ summary: "ETL pipeline runs as a separate Docker container with its own pyprojec
 
 Decided — 2026-04-07
 
+Note (2026-12-30): the separate container exists and is run by hand. The scheduled runs on GitHub Actions in this
+text were never built.
+
 ## Context
 
 The data ingestion pipeline needs heavy Python libraries (pandas, numpy) for CSV parsing and normalization. These should not be part of the API container.

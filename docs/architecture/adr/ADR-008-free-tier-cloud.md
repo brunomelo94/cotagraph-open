@@ -18,6 +18,8 @@ Amended by ADR-017.
 
 Decided — 2026-04-07
 
+Note (2026-12-30): this plan was never deployed. The project runs only locally.
+
 ## Context
 
 This is a personal/portfolio project. Infrastructure cost must be near zero. The stack must support Docker containers, managed databases, and automatic deployment from GitHub.
